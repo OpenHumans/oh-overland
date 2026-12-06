@@ -7,6 +7,7 @@ from django.contrib.auth import logout
 from django.core.exceptions import ImproperlyConfigured
 from django.http import HttpResponse
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.utils.safestring import mark_safe
 from django.views.decorators.csrf import csrf_exempt
 from django.http import JsonResponse
@@ -31,7 +32,7 @@ def index(request):
                           '<b>You need to set up your ".env"'
                           ' file!</b>'))
 
-    context = {'auth_url': auth_url}
+    context = {'auth_url': reverse('login') if auth_url else None}
     if request.user.is_authenticated:
         context['overland_file'] = get_overland_file(
             request.user.openhumansmember)
